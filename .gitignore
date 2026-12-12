@@ -43,3 +43,4 @@
 build/
 */input.txt
 */*/input*.txt
+*.txt
