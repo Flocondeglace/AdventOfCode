@@ -17,17 +17,21 @@ def find_step(x):
 def solve(seed, start_pass, length_pass, debug=False):
     min_size = start_pass + length_pass
     password = seed
+    print_password = seed
     step = 1
     while len(password) < min_size:
         new_password = password[step - 1 : step + step - 1]
         new_password = [x for x in new_password]
         new_password.reverse()
+        print_password += "-"
         if debug:
             print(f"STEP {step} - new_password : {new_password}")
         for x in new_password:
             password += x
+            print_password += x
         step += 1
-        print(f"{password}\n")
+        # print(f"{password}\n")
+    print(print_password)
     real_password = password[start_pass - 1 : start_pass + length_pass - 1]
     print(f"Real password : {real_password}")
     return real_password
@@ -43,8 +47,11 @@ print("Part 2 ------------ ")
 # abcdeacbaedbcea
 # solve("wsgmctdp", 1568, 16)
 # nb_step_n(10000000)
-# find_step(100000000000060)
-solve("123456789", 1800, 8, debug=False)
+# find_step(10000000
+# 0000060)
+solve("123456789", 200, 8, debug=False)
+solve("123456789", 10 + 5, 8)
+find_step(60)
 
 # 100 000 000 000 060
 # a = 6 = step 1 -> 1 -> 1
